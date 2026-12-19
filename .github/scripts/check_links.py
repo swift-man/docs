@@ -1,4 +1,4 @@
-"""Check the documentation hub and README against the Git index."""
+"""Check the documentation hub and README for matching entries and tracked files."""
 
 import re
 import subprocess
@@ -52,15 +52,28 @@ def entry_path(href, domain):
 
 def check_links(source, links, tracked, domain):
     errors = []
+    targets = {}
     if not links:
         errors.append(f"{source}: no documentation links found")
     for line, href in links:
         try:
             target = entry_path(href, domain)
+            targets.setdefault(target, line)
             if target not in tracked:
                 raise ValueError(f"missing tracked file {target!r}")
         except ValueError as error:
             errors.append(f"{source}:{line}: {href!r} - {error}")
+    return targets, errors
+
+
+def check_documents(hub_links, readme_links, tracked, domain):
+    hub, errors = check_links("index.html", hub_links, tracked, domain)
+    readme, readme_errors = check_links("README.md", readme_links, tracked, domain)
+    errors.extend(readme_errors)
+    for path in sorted(hub.keys() - readme.keys()):
+        errors.append(f"README.md: missing {path!r} (listed in index.html:{hub[path]})")
+    for path in sorted(readme.keys() - hub.keys()):
+        errors.append(f"index.html: missing {path!r} (listed in README.md:{readme[path]})")
     return errors
 
 
@@ -73,10 +86,9 @@ def main():
     hub.feed(Path("index.html").read_text())
     hub.close()
     readme = list(readme_links(Path("README.md").read_text()))
-    errors = []
-    for source, links in [("index.html", hub.links), ("README.md", readme)]:
-        print(f"{source}: {len(links)} documentation links")
-        errors.extend(check_links(source, links, tracked, domain))
+    print(f"index.html: {len(hub.links)} documentation links")
+    print(f"README.md: {len(readme)} documentation links")
+    errors = check_documents(hub.links, readme, tracked, domain)
     for error in errors:
         print(error)
     return bool(errors)
