@@ -7,228 +7,333 @@
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f7f8fb;
-      --fg: #17202a;
-      --muted: #657281;
-      --card: #ffffff;
-      --line: #dfe4ea;
-      --accent: #0f766e;
-      --accent-soft: #d9f4f0;
+      --bg: #f8faf9;
+      --fg: #162825;
+      --muted: #516561;
+      --line: #d5e1dd;
+      --accent: #08685d;
+      --wash: #e8f4ef;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111418;
-        --fg: #eef2f6;
-        --muted: #a3acb7;
-        --card: #181d24;
-        --line: #2c3440;
-        --accent: #5eead4;
-        --accent-soft: #123a36;
+        --bg: #111918;
+        --fg: #edf5f2;
+        --muted: #abc2bc;
+        --line: #31433f;
+        --accent: #69e2c9;
+        --wash: #1b3631;
       }
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
+      max-width: 872px;
+      margin: auto;
+      padding: 0 24px 56px;
       background: var(--bg);
       color: var(--fg);
-    }
-
-    main {
-      width: min(920px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 64px 0;
-    }
-
-    header {
-      margin-bottom: 32px;
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(2rem, 5vw, 3.25rem);
-      line-height: 1.05;
-      letter-spacing: 0;
-    }
-
-    p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    .docs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    .doc-card {
-      display: block;
-      min-height: 140px;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--card);
-      color: inherit;
-      text-decoration: none;
-      transition: border-color 160ms ease, transform 160ms ease;
-    }
-
-    .doc-card:hover,
-    .doc-card:focus-visible {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      outline: none;
-    }
-
-    .doc-card strong {
-      display: block;
-      margin-bottom: 10px;
-      font-size: 1.15rem;
-    }
-
-    .doc-card span {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
       overflow-wrap: anywhere;
     }
 
-    .badge {
-      display: inline-flex;
+    header, .brand, .filters {
+      display: flex;
       align-items: center;
-      margin-top: 28px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
+      gap: 10px;
+    }
+
+    header {
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand { font-size: 1.25rem; font-weight: 750; }
+    .brand svg, a:hover strong, header a { color: var(--accent); }
+    header a { padding: 10px 0; text-underline-offset: 4px; }
+    h1 {
+      margin: 44px 0 24px;
+      font-size: clamp(1.65rem, 5vw, 2.5rem);
+      letter-spacing: -0.035em;
+    }
+
+    .search { display: block; position: relative; }
+    .search svg {
+      position: absolute;
+      left: 16px;
+      top: calc(50% - 10px);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 12px 14px 46px;
+      border: 1px solid var(--muted);
+      background: var(--bg);
+      color: inherit;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    input::placeholder { color: var(--muted); opacity: 1; }
+    .filters { margin: 16px 0; flex-wrap: wrap; }
+    button {
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 600;
+      font-size: .93rem;
+      padding: 0 14px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover, li a:hover, li a:focus-visible { background: var(--wash); }
+    button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    #count { margin-left: auto; color: var(--muted); font-size: .9rem; }
+    ul { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
+    li { border-bottom: 1px solid var(--line); }
+    li a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 5px 16px;
+      padding: 20px 10px;
+      color: inherit;
+      text-decoration: none;
+      line-height: 1.5;
+    }
+
+    strong { font-size: 1.125rem; }
+    .platform {
+      align-self: center;
       color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: .875rem;
+      font-weight: 600;
+    }
+
+    .summary {
+      grid-column: 1 / -1;
+      word-break: keep-all;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    #empty { text-align: center; padding: 32px 0; }
+    #empty button { color: var(--accent); text-decoration: underline; }
+    @media (max-width: 540px) {
+      body { padding-inline: 16px; }
+      header { padding: 12px 0; }
+      h1 { margin: 24px 0 16px; }
+      .filters { gap: 4px; margin: 12px 0; }
+      button { padding: 0 9px; }
+      li a { padding: 16px 0; gap: 4px 8px; }
+      strong { font-size: 1rem; }
     }
   </style>
 </head>
 <body>
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13 12Q12 5 2 3Q2 13 10 15L13 26Q18 35 23 26L26 15Q34 13 34 3Q24 5 23 12Q18 9 13 12Z"/>
+        <path d="M12 18l3 2m9-2-3 2m-5 5h4l-2 2Z"/>
+      </svg>
+      Gorani
+    </div>
+    <a href="https://github.com/swift-man/docs">GitHub</a>
+  </header>
   <main>
-    <header>
-      <div class="badge">API Docs</div>
-      <h1>Gorani Documentation</h1>
-      <p>GitHub Pages에서 배포되는 Gorani Swift 및 Android 라이브러리 API 문서 모음입니다.</p>
-    </header>
-
-    <section class="docs-grid" aria-label="문서 목록" id="docsGrid"></section>
+    <h1>라이브러리 API 문서</h1>
+    <div id="controls" hidden>
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/>
+        </svg>
+        <input type="search" aria-label="라이브러리 이름 또는 기능 검색" placeholder="라이브러리 이름 또는 기능 검색">
+      </label>
+      <div class="filters" role="group" aria-label="플랫폼">
+        <button value="" aria-pressed="true">전체</button>
+        <button value="Swift" aria-pressed="false">Swift</button>
+        <button value="Android" aria-pressed="false">Android</button>
+        <span id="count" role="status"></span>
+      </div>
+    </div>
+    <ul aria-label="라이브러리 문서 (새 탭에서 열림)">
+      <li>
+        <a href="LaunchingView/documentation/launchingview/" target="_blank" rel="noopener noreferrer">
+          <strong>LaunchingView</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">SwiftUI에서 앱 시작 화면과 업데이트 안내를 표시합니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="LaunchingService/documentation/launchingservice/" target="_blank" rel="noopener noreferrer">
+          <strong>LaunchingService</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">Firebase Remote Config로 앱 실행 시 업데이트와 공지 상태를 확인합니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="LaunchingService-Android/" target="_blank" rel="noopener noreferrer">
+          <strong>LaunchingService</strong>
+          <span class="platform">Android</span>
+          <span class="summary">Android 앱 실행 시 업데이트와 공지 상태를 확인합니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="KoreanLunarSolarConverter/documentation/koreanlunarsolarconverter/" target="_blank" rel="noopener noreferrer">
+          <strong>KoreanLunarSolarConverter</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">한국 음력과 양력 날짜를 서로 변환합니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="JailbreakDetector/documentation/jailbreakdetector/" target="_blank" rel="noopener noreferrer">
+          <strong>JailbreakDetector</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">iOS 기기에서 탈옥 징후를 감지합니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="MaterialDesignColor/documentation/materialdesigncolorcore/" target="_blank" rel="noopener noreferrer">
+          <strong>MaterialDesignColor</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">Material Design 테마의 색상 조합을 구성합니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="AnimateNumberText/documentation/animatenumbertext/" target="_blank" rel="noopener noreferrer">
+          <strong>AnimateNumberText</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">SwiftUI에서 숫자가 바뀔 때 자릿수별로 회전 효과를 줍니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="KoreanKeyboardCore/documentation/koreankeyboardcore/" target="_blank" rel="noopener noreferrer">
+          <strong>KoreanKeyboardCore</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">한글 자모를 조합하고 키보드 레이아웃을 구성합니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="AppIconChanger/documentation/appiconchanger/" target="_blank" rel="noopener noreferrer">
+          <strong>AppIconChanger</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">앱에서 홈 화면 아이콘을 변경합니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="LocaleSupport/documentation/localesupport/" target="_blank" rel="noopener noreferrer">
+          <strong>LocaleSupport</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">언어와 지역에 맞는 Locale을 만들고 국가 정보를 조회합니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="OverflowMenuView/documentation/overflowmenuui/" target="_blank" rel="noopener noreferrer">
+          <strong>OverflowMenuView</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">SwiftUI에서 왼쪽으로 펼치는 사이드 메뉴를 만듭니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="ShimmerUI/documentation/shimmerui/" target="_blank" rel="noopener noreferrer">
+          <strong>ShimmerUI</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">로딩 중인 화면에 빛이 흐르는 효과를 줍니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="RecordsCalendarUI/documentation/recordscalendarui/" target="_blank" rel="noopener noreferrer">
+          <strong>RecordsCalendarUI</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">SwiftUI 달력에 날짜별 기록을 표시합니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="BlobBackgroundView/documentation/blobbackgroundview/" target="_blank" rel="noopener noreferrer">
+          <strong>BlobBackgroundView</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">UIKit과 SwiftUI에서 유기적으로 움직이는 배경을 만듭니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="MailComposeView/documentation/mailcomposeview/" target="_blank" rel="noopener noreferrer">
+          <strong>MailComposeView</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">앱 안에서 이메일 작성 화면을 엽니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="WidgetGuideView/documentation/widgetguideview/" target="_blank" rel="noopener noreferrer">
+          <strong>WidgetGuideView</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">SwiftUI 앱에서 Apple의 위젯 도움말을 엽니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="GoogleStyleSwiftUI/documentation/googlestyleswiftui/" target="_blank" rel="noopener noreferrer">
+          <strong>GoogleStyleSwiftUI</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">SwiftUI에서 Google 스타일의 텍스트 편집기를 사용합니다.</span>
+        </a>
+      </li>
+      <li>
+        <a href="CurvedLabel/documentation/curvedlabel/" target="_blank" rel="noopener noreferrer">
+          <strong>CurvedLabel</strong>
+          <span class="platform">Swift</span>
+          <span class="summary">UIKit에서 원의 곡선을 따라 텍스트를 배치합니다.</span>
+        </a>
+      </li>
+    </ul>
+    <div id="empty" hidden>
+      <p>조건에 맞는 라이브러리가 없습니다.</p>
+      <button>검색과 필터 초기화</button>
+    </div>
   </main>
-
   <script>
-    const docs = [
-      {
-        name: "LaunchingView",
-        href: "LaunchingView/documentation/launchingview/",
-        description: "LaunchingView DocC documentation"
-      },
-      {
-        name: "LaunchingService",
-        href: "LaunchingService/documentation/launchingservice/",
-        description: "LaunchingService DocC documentation"
-      },
-      {
-        name: "LaunchingService Android",
-        href: "LaunchingService-Android/",
-        description: "LaunchingService Android Dokka documentation"
-      },
-      {
-        name: "KoreanLunarSolarConverter",
-        href: "KoreanLunarSolarConverter/documentation/koreanlunarsolarconverter/",
-        description: "KoreanLunarSolarConverter DocC documentation"
-      },
-      {
-        name: "JailbreakDetector",
-        href: "JailbreakDetector/documentation/jailbreakdetector/",
-        description: "JailbreakDetector DocC documentation"
-      },
-      {
-        name: "MaterialDesignColor",
-        href: "MaterialDesignColor/documentation/materialdesigncolorcore/",
-        description: "MaterialDesignColor DocC documentation"
-      },
-      {
-        name: "AnimateNumberText",
-        href: "AnimateNumberText/documentation/animatenumbertext/",
-        description: "AnimateNumberText DocC documentation"
-      },
-      {
-        name: "KoreanKeyboardCore",
-        href: "KoreanKeyboardCore/documentation/koreankeyboardcore/",
-        description: "KoreanKeyboardCore DocC documentation"
-      },
-      {
-        name: "AppIconChanger",
-        href: "AppIconChanger/documentation/appiconchanger/",
-        description: "AppIconChanger DocC documentation"
-      },
-      {
-        name: "LocaleSupport",
-        href: "LocaleSupport/documentation/localesupport/",
-        description: "LocaleSupport DocC documentation"
-      },
-      {
-        name: "OverflowMenuView",
-        href: "OverflowMenuView/documentation/overflowmenuui/",
-        description: "OverflowMenuView DocC documentation"
-      },
-      {
-        name: "ShimmerUI",
-        href: "ShimmerUI/documentation/shimmerui/",
-        description: "ShimmerUI DocC documentation"
-      },
-      {
-        name: "RecordsCalendarUI",
-        href: "RecordsCalendarUI/documentation/recordscalendarui/",
-        description: "RecordsCalendarUI DocC documentation"
-      },
-      {
-        name: "BlobBackgroundView",
-        href: "BlobBackgroundView/documentation/blobbackgroundview/",
-        description: "BlobBackgroundView DocC documentation"
-      },
-      {
-        name: "MailComposeView",
-        href: "MailComposeView/documentation/mailcomposeview/",
-        description: "MailComposeView DocC documentation"
-      },
-      {
-        name: "WidgetGuideView",
-        href: "WidgetGuideView/documentation/widgetguideview/",
-        description: "WidgetGuideView DocC documentation"
-      },
-      {
-        name: "GoogleStyleSwiftUI",
-        href: "GoogleStyleSwiftUI/documentation/googlestyleswiftui/",
-        description: "GoogleStyleSwiftUI DocC documentation"
-      },
-      {
-        name: "CurvedLabel",
-        href: "CurvedLabel/documentation/curvedlabel/",
-        description: "CurvedLabel DocC documentation"
+    const search = document.querySelector('input');
+    const filters = document.querySelectorAll('.filters button');
+    const entries = document.querySelectorAll('li');
+    const empty = document.querySelector('#empty');
+
+    function updateList() {
+      const platform = document.querySelector('[aria-pressed="true"]').value;
+      const query = search.value.trim().toLowerCase().replace(/\s+/g, ' ');
+      let count = 0;
+      for (const entry of entries) {
+        const matchesPlatform = !platform || entry.querySelector('.platform').textContent === platform;
+        const text = entry.textContent.toLowerCase().replace(/\s+/g, ' ');
+        entry.hidden = !matchesPlatform || !text.includes(query);
+        if (!entry.hidden) count++;
       }
-    ];
+      document.querySelector('#count').textContent = count + '개';
+      empty.hidden = count !== 0;
+    }
 
-    const docsGrid = document.getElementById("docsGrid");
+    function selectFilter(selected) {
+      for (const button of filters) {
+        button.setAttribute('aria-pressed', button === selected);
+      }
+      updateList();
+    }
 
-    docsGrid.innerHTML = docs.map((doc) => `
-      <a class="doc-card" href="${doc.href}" target="_blank" rel="noopener noreferrer">
-        <strong>${doc.name}</strong>
-        <span>${doc.description}</span>
-      </a>
-    `).join("");
+    for (const button of filters) {
+      button.addEventListener('click', () => selectFilter(button));
+    }
+    search.addEventListener('input', updateList);
+    empty.querySelector('button').addEventListener('click', () => {
+      search.value = '';
+      selectFilter(filters[0]);
+      search.focus();
+    });
+    document.querySelector('#controls').hidden = false;
+    updateList();
   </script>
 </body>
 </html>

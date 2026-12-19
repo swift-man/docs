@@ -126,7 +126,7 @@ GitHub Pages에서 Gorani 프로젝트들의 DocC 및 Dokka API 문서를 배포
     `-- js/
 ```
 
-루트 `index.html`은 각 문서 폴더의 시작 페이지로 연결하는 임시 허브입니다.
+루트 `index.html`은 라이브러리 이름과 기능을 검색하고 Swift 및 Android 문서를 필터링할 수 있는 문서 허브입니다.
 
 ## Notes
 
