@@ -6,6 +6,7 @@
 
 ### Added
 
+- PR과 main 푸시에서 문서 허브와 README의 문서 진입 경로를 검증하는 GitHub Actions 워크플로를 추가합니다.
 - LaunchingService Android의 Dokka 문서 진입점과 공유 문서 허브 안내를 추가합니다.
 - 문서 허브에 라이브러리 검색과 플랫폼 필터를 추가하고 긴 이름이 잘리지 않도록 반응형 목록으로 변경합니다.
 

@@ -128,6 +128,21 @@ GitHub Pages에서 Gorani 프로젝트들의 DocC 및 Dokka API 문서를 배포
 
 루트 `index.html`은 라이브러리 이름과 기능을 검색하고 Swift 및 Android 문서를 필터링할 수 있는 문서 허브입니다.
 
+## 문서 링크 검증
+
+`Documentation links` 워크플로는 `main` 대상 PR과 `main` 푸시에서 실행됩니다. GitHub Actions에서 수동 실행도 가능합니다.
+
+- 루트 `index.html`의 `main` 내부 링크와 이 README의 `Documentation` 목록에 있는 인라인 링크를 검사합니다.
+- 디렉터리 링크는 하위 `index.html`로 해석하고, Git 인덱스에 등록된 파일 경로와 대소문자까지 대조합니다. 외부 사이트 응답이나 문서 내부 앵커는 검사하지 않습니다.
+- 오류가 나면 로그의 원본 파일과 줄 번호에서 링크를 수정하거나 누락된 문서 파일을 배포합니다.
+
+로컬에서는 새 문서 파일과 삭제 내역을 스테이징한 다음 저장소 루트에서 Python 3.9 이상으로 실행합니다.
+
+```sh
+python3 .github/scripts/check_links.py
+python3 -B -m unittest discover -s .github/scripts
+```
+
 ## Notes
 
 - `.nojekyll`을 유지해서 DocC와 Dokka의 정적 파일이 GitHub Pages에서 그대로 제공되게 합니다.
